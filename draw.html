@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beyond29 · จับฉลากปีใหม่</title>
+<meta name="theme-color" content="#020b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020b1a;--deep:#04172e;--card:rgba(10,40,72,.62);--line:rgba(120,220,255,.22);--fg:#e8f6ff;--mute:#8fb4cc;--glow:#5ee7ff;--gold:#ffd77a;--red:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
+body{background:radial-gradient(120% 70% at 50% 0%,#0b3a63 0%,#04172e 45%,#020b1a 100%) fixed;min-height:100vh;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+canvas#sea{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{text-align:center;padding-top:8px}
+.eyebrow{font-family:Cinzel,serif;letter-spacing:.3em;font-size:12px;color:var(--glow);opacity:.85}
+h1{font-family:Cinzel,serif;font-size:34px;margin:6px 0 2px;letter-spacing:.06em;text-shadow:0 0 24px rgba(94,231,255,.45)}
+.sub{color:var(--mute);font-size:15px;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
+input{width:100%;font:600 22px "IBM Plex Sans Thai",sans-serif;letter-spacing:.08em;text-align:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(2,11,26,.7);color:var(--fg);outline:none}
+input:focus{border-color:var(--glow);box-shadow:0 0 0 3px rgba(94,231,255,.2)}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;font:700 18px "IBM Plex Sans Thai",sans-serif;color:#02223a;background:linear-gradient(180deg,#8ff3ff,#3fc9ef);box-shadow:0 8px 30px rgba(63,201,239,.35);cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.link{background:none;border:0;color:var(--mute);font:500 14px inherit;font-family:inherit;text-decoration:underline;margin:10px auto 0;display:block;cursor:pointer}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em;text-align:center}
+.hello{text-align:center;font-size:18px;margin:0 0 4px}
+.hello b{color:var(--gold)}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.bar{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--glow),var(--gold));border-radius:9px;transition:width .6s}
+.orb{position:relative;width:190px;height:190px;margin:18px auto 6px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(143,243,255,.25) 30%,rgba(10,60,100,.35) 62%,rgba(94,231,255,.15) 100%);box-shadow:0 0 50px rgba(94,231,255,.45),inset 0 0 40px rgba(94,231,255,.35);display:grid;place-items:center;color:var(--fg);animation:float 4s ease-in-out infinite}
+.orb span{font-size:60px;line-height:1}
+.orb small{position:absolute;bottom:34px;left:0;right:0;font:600 15px "IBM Plex Sans Thai",sans-serif;color:var(--fg)}
+.orb.spin{animation:pulse .5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 90px rgba(255,215,122,.6),inset 0 0 50px rgba(255,215,122,.4)}}
+.roller{height:52px;text-align:center;font:700 30px "IBM Plex Sans Thai",sans-serif;color:var(--gold);text-shadow:0 0 18px rgba(255,215,122,.5)}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:0}
+.res{display:flex;flex-direction:column;gap:14px}
+.card{border-radius:18px;padding:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(14,60,100,.75),rgba(4,23,46,.8));opacity:0;transform:translateY(16px) scale(.97);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.card:nth-child(2){animation-delay:.35s}
+.card.gold{border-color:rgba(255,215,122,.45);box-shadow:0 0 30px rgba(255,215,122,.15)}
+@keyframes rise{to{opacity:1;transform:none}}
+.card .k{font-size:14px;color:var(--mute)}
+.card .v{font-size:28px;font-weight:700;margin:4px 0 2px;line-height:1.25}
+.card.gold .v{color:var(--gold)}
+.card .r{font-size:14px;color:var(--glow)}
+.note{font-size:13px;color:var(--mute);text-align:center;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sea"></canvas>
+<main>
+  <header>
+    <div class="eyebrow">BEYOND29 · NEW YEAR</div>
+    <h1>Gift Draw</h1>
+    <p class="sub">จับฉลากแลกของขวัญปีใหม่ 🐋</p>
+  </header>
+
+  <section class="panel" id="vLogin" hidden>
+    <label for="phone">กรอกเบอร์โทรที่ใช้ลงทะเบียน Beyond29</label>
+    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="08x-xxx-xxxx" maxlength="12">
+    <button class="btn" id="btnLogin">เข้าสู่การจับฉลาก</button>
+    <div class="err" id="errLogin"></div>
+  </section>
+
+  <section class="panel" id="vDraw" hidden>
+    <p class="hello">สวัสดี <b id="meName"></b></p>
+    <div class="progress"><div class="bar"><i id="pbar" style="width:0"></i></div><span id="ptext"></span></div>
+    <button class="orb" id="orb" aria-label="กดจับฉลาก"><span>🎁</span><small>แตะเพื่อจับ</small></button>
+    <div class="roller" id="roller" aria-live="polite"></div>
+    <p class="hint" id="hint">จับได้ครั้งเดียว ผลจะไม่เปลี่ยน</p>
+    <div class="err" id="errDraw"></div>
+  </section>
+
+  <section id="vResult" hidden>
+    <div class="res">
+      <div class="card gold">
+        <div class="k">🎁 เราได้ของขวัญจาก</div>
+        <div class="v" id="getFrom"></div>
+        <div class="r" id="getRoom"></div>
+      </div>
+      <div class="card">
+        <div class="k">💝 ของขวัญของเราไปให้</div>
+        <div class="v" id="giveTo"></div>
+        <div class="r" id="giveRoom"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">เตรียมของขวัญไปให้ <b id="giveTo2"></b> ได้เลย<br>กลับมาเปิดหน้านี้ดูผลซ้ำได้ตลอด</p>
+    <div class="progress" style="margin-top:6px"><div class="bar"><i id="pbar2" style="width:0"></i></div><span id="ptext2"></span></div>
+    <button class="link" id="btnOut">ไม่ใช่เรา? เปลี่ยนเบอร์</button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+const sb = supabase.createClient('https://otbqmlccoirxuonjrxlj.supabase.co','sb_publishable_ySCvzrX--AF5d7B3nQHQ1g_uZR0xhae',{auth:{persistSession:false}});
+const $ = id => document.getElementById(id);
+const KEY = 'b29_draw_me';
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
+  clear(){ try { localStorage.removeItem(KEY); } catch(e){} }
+};
+let me = null, names = [];
+const show = v => ['vLogin','vDraw','vResult'].forEach(x => $(x).hidden = x !== v);
+const msg = e => (e && (e.message || e.error_description)) || 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง';
+async function rpc(fn, args){ const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data; }
+function prog(s){
+  const pct = s.total ? Math.round(s.drawn / s.total * 100) : 0;
+  ['', '2'].forEach(k => { $('pbar'+k).style.width = pct + '%'; $('ptext'+k).textContent = `จับแล้ว ${s.drawn}/${s.total}`; });
+}
+function result(d){
+  $('getFrom').textContent = d.get_from; $('giveTo').textContent = d.give_to; $('giveTo2').textContent = d.give_to;
+  $('getRoom').textContent = d.get_room ? `ห้อง ${d.get_room}` : '';
+  $('giveRoom').textContent = d.give_room ? `ห้อง ${d.give_room}` : '';
+  prog(d); show('vResult');
+}
+async function load(){
+  try {
+    const d = await rpc('gift_draw', { p_id: me.id, p_token: me.token, p_reveal: false });
+    if (d.drawn) return result(d);
+    $('meName').textContent = d.me; prog(d);
+    $('orb').disabled = !d.open;
+    $('hint').textContent = d.open ? 'จับได้ครั้งเดียว ผลจะไม่เปลี่ยน' : 'ยังไม่เปิดให้จับฉลาก รอสัญญาณจากพี่เด็นนะ';
+    show('vDraw');
+    rpc('gift_names').then(n => names = n || []).catch(() => {});
+  } catch (e) {
+    store.clear(); me = null; show('vLogin'); $('errLogin').textContent = msg(e);
+  }
+}
+$('btnLogin').onclick = async () => {
+  const p = $('phone').value.replace(/\D/g,'');
+  $('errLogin').textContent = '';
+  if (p.length < 9) { $('errLogin').textContent = 'กรอกเบอร์โทรให้ครบ'; return; }
+  $('btnLogin').disabled = true;
+  try {
+    const r = await rpc('find_by_phone', { p_phone: p });
+    if (!r) throw new Error('ไม่พบเบอร์นี้ ลองเบอร์ที่ใช้ลงทะเบียน');
+    me = { id: r.id, token: r.token }; store.set(me); await load();
+  } catch (e) { $('errLogin').textContent = msg(e); }
+  $('btnLogin').disabled = false;
+};
+$('phone').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
+$('orb').onclick = async () => {
+  const orb = $('orb'); if (orb.classList.contains('spin')) return;
+  orb.classList.add('spin'); $('errDraw').textContent = ''; $('hint').textContent = 'กำลังจับ...';
+  const pool = names.length ? names : ['🐋','🐬','🐠','🦑','🐙','🪼'];
+  let i = 0; const t = setInterval(() => { $('roller').textContent = pool[i++ % pool.length]; }, 80);
+  const wait = new Promise(r => setTimeout(r, 2600));
+  try {
+    const [d] = await Promise.all([rpc('gift_draw', { p_id: me.id, p_token: me.token, p_reveal: true }), wait]);
+    clearInterval(t); $('roller').textContent = '✨'; if (navigator.vibrate) navigator.vibrate([60,40,120]);
+    setTimeout(() => result(d), 350);
+  } catch (e) {
+    clearInterval(t); $('roller').textContent = ''; $('errDraw').textContent = msg(e); $('hint').textContent = '';
+  }
+  orb.classList.remove('spin');
+};
+$('btnOut').onclick = () => { store.clear(); me = null; $('phone').value = ''; show('vLogin'); };
+
+// bioluminescent particles
+const c = $('sea'), x = c.getContext('2d'); let W, H, P = [];
+function size(){ W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; }
+size(); addEventListener('resize', size);
+for (let k = 0; k < 70; k++) P.push({ x: Math.random(), y: Math.random(), r: Math.random()*2+0.6, s: Math.random()*0.0007+0.0002, p: Math.random()*6.28 });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function tick(t){
+  x.clearRect(0,0,W,H);
+  for (const q of P) {
+    if (!still) { q.y -= q.s; if (q.y < -0.02) { q.y = 1.02; q.x = Math.random(); } }
+    const a = 0.35 + 0.35*Math.sin(t/900 + q.p);
+    x.beginPath(); x.arc(q.x*W + Math.sin(t/2000+q.p)*8, q.y*H, q.r*devicePixelRatio, 0, 6.28);
+    x.fillStyle = `rgba(120,230,255,${a})`; x.shadowColor = '#5ee7ff'; x.shadowBlur = 8; x.fill();
+  }
+  if (!still) requestAnimationFrame(tick);
+})(0);
+
+me = store.get();
+if (me && me.id) load(); else show('vLogin');
+})();
+</script>
+</body>
+</html>

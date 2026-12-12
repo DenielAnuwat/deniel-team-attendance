@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beyond29 · วงล้อจับฉลาก</title>
+<meta name="theme-color" content="#020b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020b1a;--card:rgba(10,40,72,.6);--line:rgba(120,220,255,.22);--fg:#e8f6ff;--mute:#8fb4cc;--glow:#5ee7ff;--gold:#ffd77a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(110% 80% at 30% 10%,#0b3a63 0%,#04172e 50%,#020b1a 100%)}
+#sea{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30vw);gap:2vw;padding:2.2vh 2vw}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.title{text-align:center;margin-bottom:1.2vh}
+.title .e{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--glow);font-size:clamp(11px,1.2vh,16px)}
+.title h1{font-family:Cinzel,serif;margin:.3vh 0 0;font-size:clamp(24px,4.4vh,54px);letter-spacing:.06em;text-shadow:0 0 30px rgba(94,231,255,.45)}
+.wheelbox{position:relative;width:min(80vh,62vw);aspect-ratio:1;max-width:100%}
+#wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 0 40px rgba(94,231,255,.35))}
+.pointer{position:absolute;left:50%;top:-1.2%;transform:translateX(-50%);width:0;height:0;border-left:2.2vh solid transparent;border-right:2.2vh solid transparent;border-top:4.4vh solid var(--gold);filter:drop-shadow(0 0 10px rgba(255,215,122,.8));z-index:2}
+.hub{position:absolute;inset:39%;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#bff7ff 25%,#2bb8e0 70%,#0b4f7a 100%);box-shadow:0 0 40px rgba(94,231,255,.7),inset 0 -6px 18px rgba(0,0,0,.35);color:#02223a;font:700 clamp(14px,3vh,34px) "IBM Plex Sans Thai",sans-serif;display:grid;place-items:center;text-align:center;line-height:1.1;padding:4%}
+.hub:disabled{cursor:default;filter:saturate(.6)}
+.hub:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+aside{display:flex;flex-direction:column;gap:1.6vh;min-height:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2vh 1.4vw;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.k{font-size:clamp(12px,1.6vh,18px);color:var(--mute)}
+.giver{font-size:clamp(26px,5.4vh,64px);font-weight:700;color:var(--gold);line-height:1.15;margin-top:.4vh;text-shadow:0 0 20px rgba(255,215,122,.35);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;align-items:center;margin-top:1vh;font-size:clamp(12px,1.6vh,18px);color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.8vh}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glow),var(--gold));transition:width .6s}
+.list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.6vh}
+.list h2{margin:0 0 .6vh;font-size:clamp(13px,1.8vh,20px);color:var(--glow);font-weight:600;position:sticky;top:0;background:transparent}
+.pair{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto minmax(0,1fr);gap:.5em;align-items:center;font-size:clamp(13px,1.9vh,22px);padding:.5vh .4vw;border-radius:10px;font-variant-numeric:tabular-nums}
+.pair:first-of-type{background:rgba(255,215,122,.12)}
+.pair .n{color:var(--mute);font-size:.8em}
+.pair .a{color:var(--glow)}
+.pair b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--mute);font-size:clamp(12px,1.7vh,18px)}
+.tools{display:flex;gap:.6vw;flex-wrap:wrap}
+.tools button{flex:1;min-width:90px;padding:1.1vh .6vw;border-radius:12px;border:1px solid var(--line);background:rgba(2,11,26,.6);color:var(--fg);font:600 clamp(12px,1.6vh,17px) "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.tools button:hover{border-color:var(--glow)}
+.tools button.warn{border-color:rgba(255,138,138,.6);color:#ffb3b3}
+.tools button:disabled{opacity:.4;cursor:default}
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(1,6,15,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+.mcard{text-align:center;padding:5vh 5vw;border-radius:28px;border:1px solid rgba(255,215,122,.5);background:linear-gradient(160deg,rgba(14,60,100,.95),rgba(4,23,46,.95));box-shadow:0 0 80px rgba(255,215,122,.25);animation:pop .55s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.mcard .k{font-size:clamp(16px,2.6vh,30px)}
+.mcard .from{font-size:clamp(28px,6vh,72px);font-weight:700;margin:1vh 0}
+.mcard .arrow{font-size:clamp(16px,2.6vh,30px);color:var(--glow)}
+.mcard .to{font-size:clamp(40px,11vh,130px);font-weight:700;color:var(--gold);line-height:1.1;text-shadow:0 0 40px rgba(255,215,122,.6);margin:1vh 0 2vh}
+.mcard .next{font-size:clamp(14px,2.2vh,26px);color:var(--mute)}
+.mcard button{margin-top:3vh;padding:1.6vh 4vw;border:0;border-radius:16px;font:700 clamp(16px,2.6vh,30px) "IBM Plex Sans Thai",sans-serif;color:#02223a;background:linear-gradient(180deg,#ffe6a3,#f4c14e);cursor:pointer}
+.add{display:flex;gap:.6vw}.add input{flex:1;min-width:0;padding:1vh .8vw;border-radius:12px;border:1px solid var(--line);background:rgba(2,11,26,.6);color:var(--fg);font:500 clamp(12px,1.6vh,17px) "IBM Plex Sans Thai",sans-serif}.add button{padding:1vh 1vw;border-radius:12px;border:1px solid var(--glow);background:rgba(94,231,255,.15);color:var(--fg);font:600 clamp(12px,1.6vh,17px) "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.msg{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);background:rgba(2,11,26,.9);border:1px solid var(--line);padding:1vh 2vw;border-radius:12px;font-size:clamp(13px,1.8vh,20px);z-index:30}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media (max-width:820px),(orientation:portrait){
+  html,body{overflow:auto}
+  .app{grid-template-columns:1fr;height:auto;padding:16px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+  .wheelbox{width:min(92vw,70vh)}
+  .list{max-height:50vh}
+}
+@media (prefers-reduced-motion:reduce){.mcard{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sea"></canvas>
+<div class="app">
+  <section class="stage">
+    <div class="title"><div class="e">BEYOND29 · NEW YEAR GIFT</div><h1>Ocean Wheel</h1></div>
+    <div class="wheelbox">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel"></canvas>
+      <button class="hub" id="spin">หมุน!</button>
+    </div>
+  </section>
+  <aside>
+    <div class="panel">
+      <div class="k" id="giverLabel">กดหมุนเพื่อสุ่มคนเริ่มคนแรก</div>
+      <div class="giver" id="giver">—</div>
+      <div class="stat"><span id="statText">จับแล้ว 0/0</span><span id="leftText"></span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="panel list" id="list"><h2>ผลการจับ</h2><div class="empty">ยังไม่มีผล</div></div>
+    <div class="tools">
+      <button id="undo">↶ ย้อน 1 ขั้น</button>
+      <button id="full">⛶ เต็มจอ</button>
+      <button id="sound">🔊 เสียง</button>
+      <button id="reset" class="warn">เริ่มใหม่</button>
+    </div>
+    <form class="add" id="addForm"><input id="addName" placeholder="เพิ่มชื่อคนร่วมจับ" maxlength="30" autocomplete="off"><button>+ เพิ่ม</button></form>
+  </aside>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="mcard">
+    <div class="k" id="mHead">🎁 ของขวัญจาก</div>
+    <div class="from" id="mFrom"></div>
+    <div class="arrow">ส่งต่อให้ ⬇</div>
+    <div class="to" id="mTo"></div>
+    <div class="next" id="mNext"></div>
+    <button id="mOk">ต่อไป</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const KEY = 'b29_wheel_v1';
+const EXTRA = ['พี่โอ๊ต', 'ลูกพีช'];   // added by พี่เด็น (not staying)
+const COLORS = ['#0e4c7a','#0a6b8f','#0b3a63','#137f9c','#0c5a86','#1a6f8a'];
+let S = null;          // {names, starter, giver, remaining, pairs}
+let hist = [];         // undo stack
+let rot = 0, spinning = false, soundOn = true, pending = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ S, hist })); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+const toast = t => { const m = document.createElement('div'); m.className = 'msg'; m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 2600); };
+const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+
+// who can be on the wheel right now
+function candidates() {
+  if (!S.giver) return S.names.slice();
+  const c = S.remaining.filter(n => n !== S.giver && n !== S.starter);
+  return c;
+}
+
+// ---------- wheel drawing ----------
+const wc = $('wheel'), wx = wc.getContext('2d');
+let items = [];
+function sizeWheel() { const r = wc.getBoundingClientRect(); wc.width = r.width * devicePixelRatio; wc.height = r.height * devicePixelRatio; draw(); }
+function draw() {
+  const W = wc.width, R = W / 2, n = items.length;
+  wx.clearRect(0, 0, W, W);
+  if (!n) return;
+  const a = Math.PI * 2 / n;
+  wx.save(); wx.translate(R, R); wx.rotate(rot);
+  for (let i = 0; i < n; i++) {
+    const s = -Math.PI / 2 + i * a;
+    wx.beginPath(); wx.moveTo(0, 0); wx.arc(0, 0, R * .97, s, s + a); wx.closePath();
+    wx.fillStyle = n === 1 ? '#137f9c' : COLORS[i % (n % COLORS.length === 1 ? COLORS.length - 1 : COLORS.length)];
+    wx.fill(); wx.strokeStyle = 'rgba(160,235,255,.35)'; wx.lineWidth = Math.max(1, R / 300); wx.stroke();
+    wx.save(); wx.rotate(s + a / 2);
+    const fs = Math.max(10, Math.min(R * .075, R * a * .55));
+    wx.font = `600 ${fs}px "IBM Plex Sans Thai", sans-serif`; wx.fillStyle = '#eafaff';
+    const ang = rot + s + a / 2, left = Math.cos(ang) < 0;
+    if (left) wx.rotate(Math.PI);
+    wx.textAlign = left ? 'left' : 'right'; wx.textBaseline = 'middle';
+    let t = items[i]; const maxw = R * .52;
+    while (wx.measureText(t).width > maxw && t.length > 2) t = t.slice(0, -1);
+    if (t !== items[i]) t += '…';
+    wx.fillText(t, left ? -R * .9 : R * .9, 0); wx.restore();
+  }
+  wx.restore();
+  wx.beginPath(); wx.arc(R, R, R * .97, 0, Math.PI * 2); wx.lineWidth = R * .025; wx.strokeStyle = 'rgba(255,215,122,.75)'; wx.stroke();
+  for (let i = 0; i < n; i++) { const t = rot - Math.PI / 2 + i * a; wx.beginPath(); wx.arc(R + Math.cos(t) * R * .97, R + Math.sin(t) * R * .97, R * .012, 0, 7); wx.fillStyle = '#fff6d6'; wx.fill(); }
+}
+
+// ---------- sound ----------
+let ac = null;
+function tick() {
+  if (!soundOn) return;
+  try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 1300; g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .05); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .06); } catch (e) {}
+}
+function fanfare() {
+  if (!soundOn) return;
+  try { ac = ac || new AudioContext(); [523, 659, 784, 1047].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .12; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); }); } catch (e) {}
+}
+
+// ---------- UI ----------
+function render() {
+  items = candidates(); draw();
+  const total = S.names.length, done = S.pairs.length;
+  $('statText').textContent = `จับแล้ว ${done}/${total}`;
+  $('bar').style.width = (total ? done / total * 100 : 0) + '%';
+  $('leftText').textContent = S.giver ? `เหลือในวงล้อ ${items.length}` : '';
+  const finished = S.giver && S.remaining.length === 0;
+  if (!S.giver) { $('giverLabel').textContent = 'กดหมุนเพื่อสุ่มคนเริ่มคนแรก'; $('giver').textContent = '—'; $('spin').textContent = 'หมุน!'; }
+  else if (finished) { $('giverLabel').textContent = 'ครบทุกคนแล้ว 🎉'; $('giver').textContent = 'Happy New Year'; $('spin').textContent = 'ครบ'; }
+  else if (!items.length) { $('giverLabel').textContent = 'คนสุดท้าย'; $('giver').textContent = S.giver; $('spin').textContent = 'ปิดวง'; }
+  else { $('giverLabel').textContent = 'ตาของ'; $('giver').textContent = S.giver; $('spin').textContent = 'หมุน!'; }
+  $('spin').disabled = finished || spinning;
+  $('undo').disabled = !hist.length || spinning;
+  const L = $('list'); L.innerHTML = '<h2>ผลการจับ (ซ้าย ซื้อของให้ ขวา)</h2>';
+  if (!S.pairs.length) L.insertAdjacentHTML('beforeend', '<div class="empty">ยังไม่มีผล</div>');
+  S.pairs.slice().reverse().forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'pair';
+    d.innerHTML = `<span class="n">${S.pairs.length - i}.</span><b></b><span class="a">🎁➜</span><b></b>`;
+    const bs = d.querySelectorAll('b'); bs[0].textContent = p.g; bs[1].textContent = p.r;
+    L.appendChild(d);
+  });
+}
+
+function commit(receiver) {
+  hist.push(JSON.stringify(S));
+  if (!S.giver) { S.starter = receiver; S.giver = receiver; save(); render(); toast(`${receiver} เริ่มคนแรก!`); return null; }
+  const p = { g: S.giver, r: receiver };
+  S.pairs.push(p); S.remaining = S.remaining.filter(n => n !== receiver); S.giver = receiver;
+  save(); return p;
+}
+
+function showPair(p) {
+  $('mHead').textContent = '🎁 ของขวัญของ';
+  $('mFrom').textContent = p.g; $('mTo').textContent = p.r;
+  const done = S.remaining.length === 0;
+  $('mNext').textContent = done ? 'ครบวงแล้ว ทุกคนมีคู่ของขวัญ 🎉' : (candidates().length ? `ต่อไป: ${p.r} มาหมุน` : `ต่อไป: ${p.r} คนสุดท้าย (ปิดวงให้ ${S.starter})`);
+  $('modal').hidden = false; $('mOk').focus(); fanfare(); burst();
+}
+
+function spin() {
+  if (spinning || !S) return;
+  const c = candidates();
+  if (S.giver && S.remaining.length === 0) return;
+  if (S.giver && !c.length) { const p = commit(S.starter); render(); showPair(p); return; } // close the loop
+  if (c.length === 1 && S.giver) { /* still spin for show */ }
+  spinning = true; render();
+  const n = items.length, a = Math.PI * 2 / n, idx = rnd(n);
+  const jitter = (Math.random() - .5) * a * .7;
+  const target = -(idx + .5) * a + jitter;
+  const base = rot - (rot % (Math.PI * 2));
+  const end = base + Math.PI * 2 * (6 + rnd(3)) + ((target % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const start = rot, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 6200, t0 = performance.now();
+  let lastSlice = Math.floor(((-start) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2) / a);
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+    rot = start + (end - start) * e; draw();
+    const sl = Math.floor((((-rot) % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2) / a);
+    if (sl !== lastSlice) { lastSlice = sl; tick(); }
+    if (k < 1) return requestAnimationFrame(step);
+    spinning = false;
+    const winner = items[idx];
+    const p = commit(winner);
+    if (p) { pending = p; render(); showPair(p); } else { render(); fanfare(); burst(); }
+  })(t0);
+}
+
+$('spin').onclick = spin;
+$('addForm').onsubmit = e => {
+  e.preventDefault(); const n = $('addName').value.trim(); if (!n || !S || spinning) return;
+  if (S.names.includes(n)) { toast(`มีชื่อ ${n} แล้ว`); return; }
+  hist.push(JSON.stringify(S)); S.names.push(n); S.remaining.push(n); save(); render(); $('addName').value = ''; toast(`เพิ่ม ${n} แล้ว`);
+};
+$('mOk').onclick = () => { $('modal').hidden = true; render(); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!$('modal').hidden) $('mOk').click(); else spin(); }
+  if (e.key === 'u' || e.key === 'U') $('undo').click();
+});
+$('undo').onclick = () => { if (!hist.length || spinning) return; S = JSON.parse(hist.pop()); save(); render(); toast('ย้อนกลับ 1 ขั้นแล้ว'); };
+$('full').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(() => {}); };
+$('sound').onclick = () => { soundOn = !soundOn; $('sound').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิดเสียง'; };
+let armed = 0;
+$('reset').onclick = () => {
+  if (Date.now() - armed > 3000) { armed = Date.now(); $('reset').textContent = 'กดอีกครั้งเพื่อยืนยัน'; setTimeout(() => $('reset').textContent = 'เริ่มใหม่', 3000); return; }
+  armed = 0; $('reset').textContent = 'เริ่มใหม่'; init(S.names, true); toast('เริ่มใหม่แล้ว');
+};
+
+function init(names, fresh) {
+  const saved = !fresh && load();
+  if (saved && saved.S) {
+    S = saved.S; hist = saved.hist || [];
+    names.forEach(n => { if (!S.names.includes(n)) { S.names.push(n); S.remaining.push(n); } });
+    save();
+  }
+  else { S = { names, starter: null, giver: null, remaining: names.slice(), pairs: [] }; hist = []; save(); }
+  render();
+}
+
+// ---------- confetti + sea ----------
+const cf = $('confetti'), cx = cf.getContext('2d'); let bits = [];
+function burst() {
+  cf.width = innerWidth; cf.height = innerHeight;
+  for (let i = 0; i < 160; i++) bits.push({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, s: Math.random() * 7 + 4, c: ['#ffd77a', '#5ee7ff', '#ffffff', '#8ff3ff', '#f4c14e'][rnd(5)], r: Math.random() * 6, l: 140 });
+  if (bits.length === 160) requestAnimationFrame(fly);
+}
+function fly() {
+  cx.clearRect(0, 0, cf.width, cf.height);
+  bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .35; b.vx *= .99; b.r += .2; b.l--; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); cx.restore(); });
+  bits = bits.filter(b => b.l > 0 && b.y < cf.height + 20);
+  if (bits.length) requestAnimationFrame(fly); else cx.clearRect(0, 0, cf.width, cf.height);
+}
+const sc = $('sea'), sx = sc.getContext('2d'); let P = [];
+function sizeSea() { sc.width = innerWidth; sc.height = innerHeight; }
+for (let k = 0; k < 80; k++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, s: Math.random() * .0006 + .0002, p: Math.random() * 6.28 });
+(function sea(t) {
+  sx.clearRect(0, 0, sc.width, sc.height);
+  for (const q of P) { q.y -= q.s; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); } sx.beginPath(); sx.arc(q.x * sc.width + Math.sin(t / 2000 + q.p) * 8, q.y * sc.height, q.r, 0, 6.28); sx.fillStyle = `rgba(120,230,255,${.3 + .3 * Math.sin(t / 900 + q.p)})`; sx.fill(); }
+  requestAnimationFrame(sea);
+})(0);
+addEventListener('resize', () => { sizeSea(); sizeWheel(); });
+sizeSea();
+
+// ---------- names ----------
+(async () => {
+  try {
+    const sb = supabase.createClient('https://otbqmlccoirxuonjrxlj.supabase.co', 'sb_publishable_ySCvzrX--AF5d7B3nQHQ1g_uZR0xhae', { auth: { persistSession: false } });
+    const { data, error } = await sb.rpc('gift_names'); if (error) throw error;
+    if (!data || data.length < 2) throw new Error('ไม่มีรายชื่อ');
+    init(data.concat(EXTRA.filter(n => !data.includes(n))), false);
+  } catch (e) {
+    const old = load();
+    if (old && old.S) { init(old.S.names, false); toast('ใช้รายชื่อที่บันทึกไว้ในเครื่อง (ออฟไลน์)'); }
+    else { toast('โหลดรายชื่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรช'); }
+  }
+  document.fonts && document.fonts.ready.then(sizeWheel); sizeWheel();
+})();
+})();
+</script>
+</body>
+</html>
